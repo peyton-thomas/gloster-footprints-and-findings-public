@@ -194,5 +194,105 @@
   {
     "date": "2026-10-16",
     "coverage": "multi"
+  },
+  {
+    "date": "2026-10-21",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-10-22",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-10-23",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-10-24",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-10-25",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-10-26",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-10-27",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-10-28",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-10-29",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-10-30",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-11-01",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-11-02",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-11-03",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-11-04",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-11-05",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-11-06",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-11-07",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-11-08",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-11-09",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-11-10",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-11-11",
+    "coverage": "multi"
+  },
+  {
+    "date": "2026-11-12",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-11-15",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-11-16",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-11-17",
+    "coverage": "limited"
   }
 ]

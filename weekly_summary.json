@@ -96,5 +96,33 @@
     "temperature": 27.1,
     "humidity": 47.0,
     "pressure": 1004.6
+  },
+  {
+    "week": "2026-10-26",
+    "tvoc": 0.08,
+    "tvoc_index": 86.0,
+    "pm1": 5.2,
+    "pm25": 5.5,
+    "pm10": 5.5,
+    "co2": 776.0,
+    "aqs": 72.0,
+    "nox_index": 1.0,
+    "temperature": 25.0,
+    "humidity": 43.0,
+    "pressure": 1007.9
+  },
+  {
+    "week": "2026-11-02",
+    "tvoc": 0.07,
+    "tvoc_index": 70.0,
+    "pm1": 2.8,
+    "pm25": 2.9,
+    "pm10": 2.9,
+    "co2": 763.0,
+    "aqs": 72.0,
+    "nox_index": 1.0,
+    "temperature": 23.0,
+    "humidity": 45.0,
+    "pressure": 1004.5
   }
 ]

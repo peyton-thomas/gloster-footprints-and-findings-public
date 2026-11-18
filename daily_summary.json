@@ -110,5 +110,19 @@
     "temperature": 26.1,
     "humidity": 48.0,
     "pressure": 1005.3
+  },
+  {
+    "date": "2026-11-11",
+    "tvoc": null,
+    "tvoc_index": null,
+    "pm1": null,
+    "pm25": null,
+    "pm10": null,
+    "co2": null,
+    "aqs": 62.0,
+    "nox_index": null,
+    "temperature": 24.3,
+    "humidity": 44.0,
+    "pressure": 1004.8
   }
 ]
