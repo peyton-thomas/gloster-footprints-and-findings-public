@@ -147,9 +147,69 @@
     Daily measurement availability varies by variable.
   </p>
 </section>
+<section id="dailyExplorer" style="scroll-margin-top: 30px;">
+
+  <h2>Daily Monitoring Explorer</h2>
+
+  <p>
+    Explore how environmental conditions change throughout
+    the day using measurements from individual monitors.
+    Select a monitoring date from the calendar above to
+    compare available measurements.
+  </p>
+
+  <p>
+    Measurements are averaged over 15-minute intervals
+    and displayed in Gloster's local time (Central Time).
+    Individual monitoring locations are not displayed.
+  </p>
+
+  <h3 id="intradayDate">
+    Select a monitoring date
+  </h3>
+
+  <label for="intradayVariable">
+    Select measurement:
+  </label>
+
+  <select id="intradayVariable">
+    <option value="tvoc">TVOC (ppm)</option>
+    <option value="tvoc_index">TVOC Index</option>
+    <option value="pm1">PM1.0 (µg/m³)</option>
+    <option value="pm25">PM2.5 (µg/m³)</option>
+    <option value="pm10">PM10 (µg/m³)</option>
+    <option value="co2">CO₂ (ppm)</option>
+    <option value="aqs">Air Quality Score</option>
+    <option value="temperature">Temperature (°C)</option>
+    <option value="humidity">Relative Humidity (%)</option>
+    <option value="pressure">Atmospheric Pressure (hPa)</option>
+  </select>
+
+  <p id="intradayStatus" aria-live="polite">
+    Click a monitoring date to display measurements.
+  </p>
+<p id="intradayReferenceNote"
+   style="font-size: 0.9rem;
+          color: #666;
+          line-height: 1.5;">
+</p>
+  <div style="position: relative; height: 380px; width: 100%;">
+    <canvas id="intradayChart"></canvas>
+  </div>
+
+  <p style="font-size: 0.85rem; color: #666;">
+    Each colored line represents a different monitor.
+    Gaps indicate periods when measurements were unavailable.
+    Differences between monitors may reflect local environmental
+    conditions, indoor or outdoor settings, and monitoring activity.
+    Monitor measurements do not necessarily represent conditions
+    across the entire community.
+  </p>
+
+</section>
 
 <section class="description" id="dashboard">
-  <h2>Explore Air-Quality Measurements</h2>
+  <h2>Explore Air Quality Measurements</h2>
 
   <p>
     Select a variable to explore how air quality and
@@ -889,11 +949,41 @@ document.getElementById("monitoringDaysCount").textContent = records.length;
           records.map(row => [row.date, row.coverage])
         );
 
-        const months = [
-          { year: 2026, month: 7 }, // August
-          { year: 2026, month: 8 }, // September
-          { year: 2026, month: 9 }  // October
-        ];
+        // Automatically generate calendar months
+// from the monitoring date range
+
+const sortedDates = records
+    .map(row => row.date)
+    .sort();
+
+const months = [];
+
+if (sortedDates.length > 0) {
+
+    const [firstYear, firstMonth] =
+        sortedDates[0].split("-").map(Number);
+
+    const [lastYear, lastMonth] =
+        sortedDates[sortedDates.length - 1]
+            .split("-").map(Number);
+
+    let year = firstYear;
+    let month = firstMonth - 1;
+
+    while (
+        year < lastYear ||
+        (year === lastYear && month <= lastMonth - 1)
+    ) {
+        months.push({ year, month });
+
+        month++;
+
+        if (month === 12) {
+            month = 0;
+            year++;
+        }
+    }
+}
 
         months.forEach(({ year, month }) => {
           const monthHeader = document.createElement("h3");
@@ -950,7 +1040,7 @@ document.getElementById("monitoringDaysCount").textContent = records.length;
 
             const cell = document.createElement("div");
             cell.textContent = day;
-
+            cell.dataset.date = date;
             cell.title = `${date}: ${
               coverage === "multi"
                 ? "3+ participants"
@@ -973,53 +1063,57 @@ document.getElementById("monitoringDaysCount").textContent = records.length;
               };
             `;
 
-            // Select a calendar date and display its daily graph.
-            cell.style.cursor = "pointer";
+            // Open the individual monitor graph
+if (coverage !== "none") {
 
-            cell.addEventListener("click", function () {
-              selectedCalendarDate = date;
+  cell.style.cursor = "pointer";
 
-              // Switch to the daily graph.
-              timeScale.value = "daily";
-              updateChart();
+  cell.setAttribute("role", "button");
+  cell.setAttribute("tabindex", "0");
 
-              // Check whether the selected measurement is available.
-              const variable = variableSelect.value;
+  const openDailyExplorer = function () {
 
-              const selectedRecord = dailyData.find(
-                row => row.date === date
-              );
+    showIntraday(date);
 
-              const available =
-                selectedRecord &&
-                selectedRecord[variable] !== null &&
-                selectedRecord[variable] !== undefined;
+    document.getElementById("dailyExplorer")
+      .scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
 
-              if (available) {
-                chartStatus.textContent =
-                  `${date}: ${variableLabels[variable]} = ` +
-                  `${selectedRecord[variable]}. ` +
-                  "This is a participant-balanced daily summary " +
-                  "from at least three contributing participants.";
-              } else {
-                chartStatus.textContent =
-                  `${date}: No releasable daily summary for ` +
-                  `${variableLabels[variable]}. ` +
-                  "This may reflect limited participation, " +
-                  "missing measurements, or no monitoring.";
-              }
+  };
 
-              // Scroll to the graph.
-              document.getElementById("dashboard")
-                .scrollIntoView({
-                  behavior: "smooth",
-                  block: "start"
-                });
-            });
+  cell.addEventListener("click", openDailyExplorer);
 
-            calendarGrid.appendChild(cell);
+  cell.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openDailyExplorer();
+    }
+
+  });
+
+} else {
+
+  cell.style.cursor = "default";
+
+}
+            
+                     calendarGrid.appendChild(cell);
           }
         });
+
+        // Automatically select the latest monitoring date
+        if (sortedDates.length > 0 && !intradaySelectedDate) {
+
+          const latestDate =
+            sortedDates[sortedDates.length - 1];
+
+          showIntraday(latestDate);
+
+        }
+
       })
       .catch(error => {
         console.error(error);
@@ -1027,5 +1121,459 @@ document.getElementById("monitoringDaysCount").textContent = records.length;
           "Monitoring calendar unavailable.";
       });
   </script>
+  <script>
+
+let intradayData = null;
+let intradayChart = null;
+let intradaySelectedDate = null;
+
+// Consistent colors for individual monitors
+const intradayColors = [
+  "#287D78",
+  "#D98236",
+  "#5576B9",
+  "#985A91",
+  "#779542"
+];
+
+// Load individual monitor measurements
+async function loadIntradayData() {
+
+  if (intradayData !== null) {
+    return intradayData;
+  }
+
+  const response = await fetch("intraday_summary.json");
+
+  if (!response.ok) {
+    throw new Error("Unable to load intraday measurements.");
+  }
+
+  intradayData = await response.json();
+
+  return intradayData;
+}
+
+// Highlight the currently selected monitoring date
+function highlightCalendarDate(date) {
+
+  document.querySelectorAll("#calendarGrid [data-date]")
+    .forEach(cell => {
+
+      const selected = cell.dataset.date === date;
+
+      cell.style.outline = selected
+        ? "3px solid #287D78"
+        : "none";
+
+      cell.style.outlineOffset = selected
+        ? "-3px"
+        : "0";
+
+      cell.style.fontWeight = selected
+        ? "bold"
+        : "normal";
+
+      if (cell.getAttribute("role") === "button") {
+        cell.setAttribute(
+          "aria-pressed",
+          String(selected)
+        );
+      }
+
+    });
+
+}
+// Display measurements for a selected date
+async function showIntraday(date) {
+
+  intradaySelectedDate = date;
+
+  highlightCalendarDate(date);
+
+  const variableSelect =
+    document.getElementById("intradayVariable");
+
+  const status =
+    document.getElementById("intradayStatus");
+
+  const variable = variableSelect.value;
+const intradayReferences = {
+
+  pm25: {
+    value: 9,
+    label: "EPA Good AQI reference (24-hour)"
+  },
+
+  pm10: {
+    value: 54,
+    label: "EPA Good AQI reference (24-hour)"
+  },
+
+  co2: {
+    value: 1000,
+    label: "Indoor ventilation screening reference"
+  }
+
+};
+
+const intradayReference = intradayReferences[variable];
+
+const intradayInterpretations = {
+
+  pm25:
+    "The dashed line represents the EPA upper bound " +
+    "for the Good AQI category for 24-hour PM2.5 " +
+    "concentrations (9 µg/m³). Individual 15-minute " +
+    "averages above this reference do not establish " +
+    "a 24-hour AQI classification or regulatory exceedance.",
+
+  pm10:
+    "The dashed line represents the EPA upper bound " +
+    "for the Good AQI category for 24-hour PM10 " +
+    "concentrations (54 µg/m³). Short-term measurements " +
+    "above this reference do not establish a 24-hour " +
+    "AQI classification or regulatory exceedance.",
+
+  co2:
+    "The dashed line at 1,000 ppm provides a general " +
+    "indoor ventilation screening reference. It is not " +
+    "a toxicity threshold or an outdoor air quality standard. " +
+    "Interpretation depends on occupancy, outdoor CO₂ " +
+    "concentrations and monitoring conditions.",
+
+  tvoc:
+    "TVOC concentrations indicate changes in the mixture " +
+    "of volatile organic compounds detected by the sensor. " +
+    "The measurements do not identify individual chemicals " +
+    "or establish chemical-specific health risks.",
+
+  tvoc_index:
+    "The TVOC Index describes relative changes in gas " +
+    "conditions detected by the sensor. It is not a " +
+    "direct measurement of pollutant concentration.",
+
+  pm1:
+    "PM1 represents fine particles with aerodynamic " +
+    "diameters approximately 1 micrometre or smaller. " +
+    "No general EPA ambient air quality standard has " +
+    "been established specifically for PM1.",
+
+  aqs:
+    "The Air Quality Score is a manufacturer-derived " +
+    "indicator and should not be confused with the " +
+    "EPA Air Quality Index (AQI).",
+
+  temperature:
+    "Temperature provides environmental context and " +
+    "may influence pollutant dynamics and sensor response. " +
+    "Measurements may reflect indoor or outdoor conditions.",
+
+  humidity:
+    "Relative humidity provides environmental context. " +
+    "High humidity may also influence optical particulate " +
+    "matter measurements.",
+
+  pressure:
+    "Atmospheric pressure provides meteorological context " +
+    "for understanding changing environmental conditions."
+
+};
+
+document.getElementById("intradayReferenceNote")
+  .textContent = intradayInterpretations[variable] || "";
+
+  const variableLabel =
+    variableSelect.options[
+      variableSelect.selectedIndex
+    ].text;
+
+  document.getElementById("intradayDate").textContent =
+    new Date(date + "T12:00:00Z")
+      .toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+        timeZone: "UTC"
+      });
+
+  status.textContent = "Loading measurements...";
+
+  try {
+
+    const data = await loadIntradayData();
+
+    const records = data[date] || [];
+
+    // Remove the previous graph
+    if (intradayChart) {
+      intradayChart.destroy();
+      intradayChart = null;
+    }
+
+    // Identify monitors with valid measurements
+    const monitors = [...new Set(
+      records
+        .filter(row => Number.isFinite(row[variable]))
+        .map(row => row.monitor)
+    )].sort();
+
+    if (monitors.length === 0) {
+      status.textContent =
+        "No measurements available for this date and variable.";
+      return;
+    }
+
+    // Create the 15-minute timeline in Central Time,
+    // preserving repeated hours during daylight saving changes.
+    const timeline = [];
+
+const timezone = "America/Chicago";
+
+const formatter = new Intl.DateTimeFormat("en-US", {
+  timeZone: timezone,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+  timeZoneName: "shortOffset"
+});
+
+// Search UTC intervals covering the entire local day.
+const startUTC = Date.parse(date + "T00:00:00Z");
+
+for (let i = 0; i < 144; i++) {
+
+  const instant = new Date(
+    startUTC + i * 15 * 60 * 1000
+  );
+
+  const parts = Object.fromEntries(
+    formatter.formatToParts(instant)
+      .map(part => [part.type, part.value])
+  );
+
+  const localDate =
+    `${parts.year}-${parts.month}-${parts.day}`;
+
+  if (localDate !== date) {
+    continue;
+  }
+
+  const time = `${parts.hour}:${parts.minute}`;
+
+  const offset =
+    parts.timeZoneName === "GMT-5"
+      ? "-0500"
+      : "-0600";
+
+  timeline.push({
+    time: time,
+    offset: offset,
+    label: time
+  });
+}
+
+// Distinguish repeated clock times in autumn.
+const timeCounts = {};
+
+timeline.forEach(interval => {
+  timeCounts[interval.time] =
+    (timeCounts[interval.time] || 0) + 1;
+});
+
+timeline.forEach(interval => {
+
+  if (timeCounts[interval.time] > 1) {
+
+    const zone =
+      interval.offset === "-0500"
+        ? "CDT"
+        : "CST";
+
+    interval.label = `${interval.time} (${zone})`;
+  }
+
+});
+    // Build a separate dataset for every monitor
+    const datasets = monitors.map(monitor => {
+
+      const monitorRecords = records.filter(
+        row => row.monitor === monitor
+      );
+
+      const monitorIndex =
+        monitor.charCodeAt(monitor.length - 1) - 65;
+
+      const color =
+        intradayColors[
+          Math.max(0, monitorIndex) % intradayColors.length
+        ];
+
+      return {
+        label: monitor,
+
+        data: timeline.map(interval => {
+
+          const record = monitorRecords.find(
+            row =>
+              row.time === interval.time &&
+              (
+                interval.offset === null ||
+                row.utc_offset === interval.offset
+              )
+          );
+
+          return record && Number.isFinite(record[variable])
+            ? record[variable]
+            : null;
+
+        }),
+
+        borderColor: color,
+        backgroundColor: color,
+        borderWidth: 2,
+        pointRadius: 2,
+        pointHoverRadius: 5,
+        spanGaps: false,
+        tension: 0,
+        fill: false
+      };
+    });
+
+    // Draw the graph
+    intradayChart = new Chart(
+      document.getElementById("intradayChart"),
+      {
+        type: "line",
+
+        data: {
+          labels: timeline.map(interval => interval.label),
+          datasets: datasets
+        },
+
+        options: {
+
+          responsive: true,
+          maintainAspectRatio: false,
+
+          interaction: {
+            mode: "nearest",
+            intersect: false
+          },
+
+          plugins: {
+annotation: {
+
+  annotations: intradayReference
+    ? {
+
+        referenceLine: {
+
+          type: "line",
+
+          yMin: intradayReference.value,
+          yMax: intradayReference.value,
+
+          borderColor: "#d97706",
+          borderWidth: 2,
+          borderDash: [7, 5],
+
+          adjustScaleRange: true,
+
+          label: {
+
+            display: true,
+
+            content: intradayReference.label,
+
+            position: "end",
+
+            backgroundColor: "rgba(255,255,255,0.9)",
+
+            color: "#92400e",
+
+            font: {
+              size: 11
+            }
+
+          }
+
+        }
+
+      }
+    : {}
+
+},
+            legend: {
+              display: true,
+              position: "bottom"
+            },
+
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return `${context.dataset.label}: ` +
+                    `${context.parsed.y}`;
+                }
+              }
+            }
+          },
+
+          scales: {
+
+            x: {
+              title: {
+                display: true,
+                text: "Time of day (Central Time)"
+              },
+              ticks: {
+                maxTicksLimit: 12,
+                maxRotation: 45
+              }
+            },
+
+            y: {
+              title: {
+                display: true,
+                text: variableLabel
+              }
+            }
+          }
+        }
+      }
+    );
+
+    const validRecords = records.filter(
+      row => Number.isFinite(row[variable])
+    ).length;
+
+    status.textContent =
+      `${monitors.length} active monitor(s) · ` +
+      `${validRecords} valid 15-minute measurements`;
+
+  } catch (error) {
+
+    console.error(error);
+
+    status.textContent =
+      "Unable to display monitoring measurements.";
+  }
+}
+
+
+// Refresh graph when a different variable is selected
+document.getElementById("intradayVariable")
+  .addEventListener("change", function() {
+
+    if (intradaySelectedDate) {
+      showIntraday(intradaySelectedDate);
+    }
+
+  });
+
+</script>
 </body>
 </html>
