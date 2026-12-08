@@ -43,16 +43,30 @@
   },
   {
     "month": "2026-11",
-    "tvoc": 0.09,
-    "tvoc_index": 92.31,
-    "pm1": 3.67,
-    "pm25": 3.96,
-    "pm10": 4.08,
-    "co2": 716.5,
-    "aqs": 75.76,
-    "nox_index": 1.19,
-    "temperature": 22.07,
-    "humidity": 45.96,
-    "pressure": 1005.57
+    "tvoc": 0.11,
+    "tvoc_index": 101.4,
+    "pm1": 7.34,
+    "pm25": 7.93,
+    "pm10": 8.22,
+    "co2": 771.92,
+    "aqs": 72.82,
+    "nox_index": 1.2,
+    "temperature": 20.72,
+    "humidity": 49.44,
+    "pressure": 1005.73
+  },
+  {
+    "month": "2026-12",
+    "tvoc": 0.15,
+    "tvoc_index": 129.59,
+    "pm1": 5.36,
+    "pm25": 5.96,
+    "pm10": 6.33,
+    "co2": 939.77,
+    "aqs": 64.14,
+    "nox_index": 1.25,
+    "temperature": 22.76,
+    "humidity": 59.9,
+    "pressure": 1003.56
   }
 ]

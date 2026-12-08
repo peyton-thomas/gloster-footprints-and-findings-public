@@ -1,8 +1,8 @@
 {
-  "participants": 5,
-  "monitoring_dates": 74,
-  "observations": 85207,
+  "participants": 12,
+  "monitoring_dates": 92,
+  "observations": 139846,
   "measurements_displayed": 11,
   "start_date": "2026-08-26",
-  "end_date": "2026-11-17"
+  "end_date": "2026-12-07"
 }

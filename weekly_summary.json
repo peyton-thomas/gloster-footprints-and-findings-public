@@ -124,5 +124,19 @@
     "temperature": 23.0,
     "humidity": 45.0,
     "pressure": 1004.5
+  },
+  {
+    "week": "2026-11-30",
+    "tvoc": 0.1,
+    "tvoc_index": 105.0,
+    "pm1": 3.75,
+    "pm25": 4.6,
+    "pm10": 5.9,
+    "co2": 798.0,
+    "aqs": 70.0,
+    "nox_index": 1.0,
+    "temperature": 24.4,
+    "humidity": 55.0,
+    "pressure": 1004.6
   }
 ]

@@ -294,5 +294,77 @@
   {
     "date": "2026-11-17",
     "coverage": "limited"
+  },
+  {
+    "date": "2026-11-18",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-11-19",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-11-20",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-11-22",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-11-23",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-11-24",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-11-26",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-11-27",
+    "coverage": "limited"
+  },
+  {
+    "date": "2026-11-28",
+    "coverage": "multi"
+  },
+  {
+    "date": "2026-11-29",
+    "coverage": "multi"
+  },
+  {
+    "date": "2026-11-30",
+    "coverage": "multi"
+  },
+  {
+    "date": "2026-12-01",
+    "coverage": "multi"
+  },
+  {
+    "date": "2026-12-02",
+    "coverage": "multi"
+  },
+  {
+    "date": "2026-12-03",
+    "coverage": "multi"
+  },
+  {
+    "date": "2026-12-04",
+    "coverage": "multi"
+  },
+  {
+    "date": "2026-12-05",
+    "coverage": "multi"
+  },
+  {
+    "date": "2026-12-06",
+    "coverage": "multi"
+  },
+  {
+    "date": "2026-12-07",
+    "coverage": "multi"
   }
 ]
