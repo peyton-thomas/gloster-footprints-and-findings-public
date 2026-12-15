@@ -180,6 +180,7 @@
     <option value="pm10">PM10 (µg/m³)</option>
     <option value="co2">CO₂ (ppm)</option>
     <option value="aqs">Air Quality Score</option>
+    <option value="nox_index">NOx Index</option>
     <option value="temperature">Temperature (°C)</option>
     <option value="humidity">Relative Humidity (%)</option>
     <option value="pressure">Atmospheric Pressure (hPa)</option>
@@ -249,6 +250,7 @@
     <option value="pm10">PM10 (µg/m³)</option>
     <option value="co2">CO₂ (ppm)</option>
     <option value="aqs">Air Quality Score (AQS)</option>
+    <option value="nox_index">NOx Index</option>
     <option value="temperature">Temperature (°C)</option>
     <option value="humidity">Relative Humidity (%)</option>
     <option value="pressure">Atmospheric Pressure (hPa)</option>
@@ -512,7 +514,7 @@ tvoc_index: {
 nox_index: {
   title: "NOx Index",
   description:
-    "A sensor-derived indicator related to nitrogen oxide gases. NOx is associated with respiratory diseases (ex: asthma, emphysema, bronchitis), mental and behavioral health disorders, and circulatory system diseases. Elevatd NOx may contribute to acid rain, harmful algal blooms, and reduced plant growth. This index is not equivalent to a measured NO2 concentration and should not be compared with EPA NO2 standards.",
+    "A unitless sensor-derived indicator of relative changes in gas conditions associated with nitrogen oxides. Nitrogen oxide pollution is associated with adverse respiratory and cardiovascular health effects and contributes to ground-level ozone formation, acid deposition, and nutrient enrichment of ecosystems. Changes in the index may help identify periods that warrant further environmental investigation. However, this index is not equivalent to a measured NO2 or NOx concentration and cannot be directly compared with EPA air quality standards.",
   rows: []
 },
 
@@ -1252,6 +1254,15 @@ const intradayInterpretations = {
     "The TVOC Index describes relative changes in gas " +
     "conditions detected by the sensor. It is not a " +
     "direct measurement of pollutant concentration.",
+  
+  nox_index:
+    "The NOx Index is a unitless sensor-derived indicator " +
+    "of relative changes in gas conditions associated with " +
+    "nitrogen oxides. Changes may warrant further investigation, " +
+    "particularly when sustained or accompanied by changes in " +
+    "other environmental measurements. The index does not " +
+    "measure NOx concentrations in ppm or ppb and cannot " +
+    "establish regulatory exceedances or harmful exposure.",
 
   pm1:
     "PM1 represents fine particles with aerodynamic " +
