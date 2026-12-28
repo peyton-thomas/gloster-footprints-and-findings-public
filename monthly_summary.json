@@ -58,15 +58,15 @@
   {
     "month": "2026-12",
     "tvoc": 0.13,
-    "tvoc_index": 116.69,
-    "pm1": 5.36,
-    "pm25": 5.96,
-    "pm10": 6.33,
-    "co2": 914.18,
-    "aqs": 66.01,
-    "nox_index": 1.26,
-    "temperature": 21.13,
-    "humidity": 57.48,
-    "pressure": 1003.62
+    "tvoc_index": 109.48,
+    "pm1": 4.76,
+    "pm25": 5.31,
+    "pm10": 5.66,
+    "co2": 888.17,
+    "aqs": 67.37,
+    "nox_index": 1.25,
+    "temperature": 18.95,
+    "humidity": 56.25,
+    "pressure": 1004.11
   }
 ]
