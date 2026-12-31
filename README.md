@@ -6,7 +6,7 @@
 
 Gloster Footprints and Findings is a community-based environmental monitoring initiative exploring air quality and environmental conditions in Gloster, Mississippi.
 
-Through portable environmental monitoring, the project seeks to make local environmental conditions more visible, support community conversations, and contribute to a better understanding of how environmental conditions vary across time and everyday experiences.
+Through portable environmental monitoring, the project addresses local environmental condition visibity, supports community conversations, and contributes to a better understanding of how environmental conditions vary across time and everyday experiences.
 
 ## Explore the dashboard
 
