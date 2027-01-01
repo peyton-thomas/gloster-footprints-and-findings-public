@@ -585,7 +585,39 @@ function updateMeasurementGuide(variable) {
     </div>
   `;
 }
-    
+
+function withCO2Background(annotations, variable) {
+
+  if (variable !== "co2") {
+    return annotations;
+  }
+
+  return {
+    ...annotations,
+
+    atmosphericBackground: {
+      type: "line",
+      yMin: 430,
+      yMax: 430,
+      borderColor: "#4285b5",
+      borderWidth: 2,
+      borderDash: [7, 5],
+      adjustScaleRange: true,
+
+      label: {
+        display: true,
+        content: "Atmospheric background: ~430 ppm",
+        position: "start",
+        backgroundColor: "rgba(255,255,255,0.95)",
+        color: "#285f85",
+        font: {
+          size: 10
+        }
+      }
+    }
+  };
+}
+
 function updateChart() {
   const variable = variableSelect.value;
   updateMeasurementGuide(variable);
@@ -707,8 +739,9 @@ plugins: {
     display: true
   },
 
-  annotation: {
-    annotations: reference
+annotation: {
+  annotations: withCO2Background(
+    reference
       ? {
           referenceLine: {
             type: "line",
@@ -726,7 +759,9 @@ plugins: {
             }
           }
         }
-      : {}
+      : {},
+    variable
+  )
   }
 },
         scales: {
@@ -1477,47 +1512,38 @@ timeline.forEach(interval => {
 
           plugins: {
 annotation: {
+  annotations: withCO2Background(
+    intradayReference
+      ? {
+          referenceLine: {
+            type: "line",
 
-  annotations: intradayReference
-    ? {
+            yMin: intradayReference.value,
+            yMax: intradayReference.value,
 
-        referenceLine: {
+            borderColor: "#d97706",
+            borderWidth: 2,
+            borderDash: [7, 5],
 
-          type: "line",
+            adjustScaleRange: true,
 
-          yMin: intradayReference.value,
-          yMax: intradayReference.value,
-
-          borderColor: "#d97706",
-          borderWidth: 2,
-          borderDash: [7, 5],
-
-          adjustScaleRange: true,
-
-          label: {
-
-            display: true,
-
-            content: intradayReference.label,
-
-            position: "end",
-
-            backgroundColor: "rgba(255,255,255,0.9)",
-
-            color: "#92400e",
-
-            font: {
-              size: 11
+            label: {
+              display: true,
+              content: intradayReference.label,
+              position: "end",
+              backgroundColor: "rgba(255,255,255,0.9)",
+              color: "#92400e",
+              font: {
+                size: 11
+              }
             }
-
           }
-
         }
-
-      }
-    : {}
-
+      : {},
+    variable
+  )
 },
+
             legend: {
               display: true,
               position: "bottom"
